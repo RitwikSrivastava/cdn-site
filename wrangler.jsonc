@@ -1,0 +1,11 @@
+{
+  // Name of the Worker / project (matches the Project name in the Cloudflare UI)
+  "name": "ritwik-cdn-site-2026",
+  "compatibility_date": "2026-07-15",
+
+  // No "main" script -> this is a static-assets-only deployment.
+  // Cloudflare serves everything in the directory below from its global CDN.
+  "assets": {
+    "directory": "."
+  }
+}

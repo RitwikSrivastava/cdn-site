@@ -1,0 +1,5 @@
+.git
+wrangler.jsonc
+.assetsignore
+.DS_Store
+**/.DS_Store
