@@ -17,14 +17,22 @@
 // to the AEM origin.
 
 const AEM_ORIGIN = "main--edsue--gazal2708.aem.live";
+// Adobe Dynamic Media (Assets) delivery origin for /adobe/assets/* images.
+const DM_ORIGIN = "delivery-p66302-e574366.adobeaemcloud.com";
 
 export default {
   async fetch(request) {
     const url = new URL(request.url);
 
-    // Rewrite the request to target the AEM origin, preserving path + query.
+    // Route ordering: image delivery paths go to Dynamic Media; everything
+    // else (scripts, styles, blocks, fragments, the page) goes to AEM.
+    const upstreamHost = url.pathname.startsWith("/adobe/assets/")
+      ? DM_ORIGIN
+      : AEM_ORIGIN;
+
+    // Rewrite the request to target the chosen origin, preserving path + query.
     url.protocol = "https:";
-    url.hostname = AEM_ORIGIN;
+    url.hostname = upstreamHost;
     url.port = "";
 
     // Forward the request; changing the URL's hostname makes fetch send the
