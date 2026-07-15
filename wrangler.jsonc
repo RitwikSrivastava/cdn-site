@@ -1,11 +1,14 @@
 {
-  // Name of the Worker / project (matches the Project name in the Cloudflare UI)
+  // Name of the Worker / project (must match the Project name in the Cloudflare UI)
   "name": "ritwik-cdn-site-2026",
   "compatibility_date": "2026-07-15",
 
-  // No "main" script -> this is a static-assets-only deployment.
-  // Cloudflare serves everything in the directory below from its global CDN.
+  // The reverse-proxy Worker. Runs for any request that does NOT match a
+  // static asset in ./public (e.g. /scripts/*, /styles/*, /blocks/*, fragments).
+  "main": "src/index.js",
+
+  // Static assets = our custom index.html. Served first, before the Worker runs.
   "assets": {
-    "directory": "."
+    "directory": "./public"
   }
 }
